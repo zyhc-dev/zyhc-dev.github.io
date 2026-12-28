@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻效工具箱 · 100% 永久免费纯本地离线效率神器与模板合集</title>
+  <meta name="description" content="轻效工具箱：卷小助 ExamPDF、AI2Word 公式排版助手、票小助发票报销助手，以及 15 份学习/办公/2027春招高颜值 Word 简历模板合集。纯本地离线，免安装，100% 永久免费开源。" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: #16223b;
+      --card-border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.13), transparent 42%),
+                  radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.11), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid; place-items: center; font-size: 18px; color: #0b1120; font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-nav {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff !important; font-weight: 700; padding: 8px 16px; border-radius: 999px;
+      font-size: 13.5px; transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn-nav:hover { transform: translateY(-1px); opacity: .95; }
+
+    /* Hero */
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .badge.blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); }
+    .badge.amber { background: rgba(251, 191, 36, 0.14); color: #fcd34d; border-color: rgba(251, 191, 36, 0.32); }
+    .hero h1 {
+      font-size: clamp(28px, 4.6vw, 48px); font-weight: 900; letter-spacing: -0.02em;
+      line-height: 1.22; margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 16px;
+    }
+
+    /* Smart Download Hub (PC -> Mobile QR Conversion Box) */
+    .hub-card {
+      background: linear-gradient(145deg, rgba(22, 34, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      border-radius: 24px; padding: 28px;
+      box-shadow: 0 22px 55px rgba(2, 6, 23, 0.55);
+      display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center;
+      text-align: left; max-width: 960px; margin: 0 auto 20px;
+    }
+    .qr-panel {
+      background: #ffffff; border-radius: 18px; padding: 14px; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .qr-panel img { width: 100%; max-width: 188px; height: auto; display: block; margin: 0 auto 6px; border-radius: 8px; }
+    .qr-caption { color: #0f172a; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+    .hub-tag {
+      display: inline-block; background: rgba(251, 191, 36, 0.18); color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; padding: 4px 12px; margin-bottom: 10px;
+    }
+    .hub-title { font-size: 23px; font-weight: 800; margin-bottom: 8px; }
+    .hub-steps {
+      list-style: none; margin: 12px 0 18px; display: grid; gap: 8px; font-size: 14.5px; color: #cbd5e1;
+    }
+    .hub-steps li strong { color: #fff; }
+    .hub-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14.5px;
+      cursor: pointer; border: none; transition: all .18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04131c;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-outline {
+      background: rgba(148, 163, 184, 0.12); color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .btn-outline:hover { background: rgba(148, 163, 184, 0.2); }
+    .btn-subtle {
+      background: transparent; color: var(--muted); border: 1px dashed rgba(148, 163, 184, 0.3);
+      font-size: 13.5px; padding: 10px 16px;
+    }
+    .btn-subtle:hover { color: #fff; border-color: rgba(148, 163, 184, 0.6); }
+    .mobile-only-cta { display: none; margin-bottom: 16px; }
+    .copy-toast {
+      display: inline-block; margin-left: 6px; font-size: 13px; color: #34d399; font-weight: 700; opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    /* Sections */
+    section { padding: 38px 0; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .sec-head h2 { font-size: 26px; font-weight: 800; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card-thumb {
+      width: 100%; height: 186px; object-fit: cover; object-position: top center;
+      background: #0f172a; border-bottom: 1px solid var(--card-border);
+    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .chip {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
+    }
+    .chip.green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .chip.amber { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+    .card h3 { font-size: 18.5px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.8px; color: var(--muted); margin-bottom: 14px; }
+    .feat-list { list-style: none; display: grid; gap: 6px; margin-bottom: 18px; font-size: 13.2px; color: #cbd5e1; }
+    .feat-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .card-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-foot a {
+      flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 700;
+    }
+    .link-dl { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .link-dl:hover { background: rgba(56, 189, 248, 0.28); }
+    .link-src { background: rgba(148, 163, 184, 0.1); color: #cbd5e1; border: 1px solid var(--card-border); }
+    .link-src:hover { background: rgba(148, 163, 184, 0.2); }
+
+    /* Bilibili & Updates */
+    .split-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    .panel {
+      background: var(--bg-soft); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 24px;
+    }
+    .bili-list { display: grid; gap: 12px; margin: 16px 0 18px; }
+    .bili-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(148, 163, 184, 0.12); font-size: 14px;
+    }
+    .bili-item:hover { border-color: rgba(251, 114, 153, 0.55); background: rgba(251, 114, 153, 0.08); }
+    .bili-tag {
+      font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: rgba(251, 114, 153, 0.2); color: #fb7299; white-space: nowrap;
+    }
+    .timeline { list-style: none; display: grid; gap: 14px; margin-top: 14px; }
+    .timeline li {
+      position: relative; padding-left: 18px; border-left: 2px solid rgba(56, 189, 248, 0.35);
+      font-size: 13.8px; color: #cbd5e1;
+    }
+    .timeline .date { display: block; font-size: 12px; color: #38bdf8; font-weight: 700; margin-bottom: 2px; }
+
+    footer {
+      border-top: 1px solid var(--card-border); padding: 28px 0 42px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 840px) {
+      .nav-links { display: none; }
+      .hub-card { grid-template-columns: 1fr; text-align: center; padding: 22px 18px; }
+      .qr-panel { max-width: 210px; margin: 0 auto; }
+      .hub-steps { text-align: left; }
+      .hub-actions { justify-content: center; }
+      .split-2 { grid-template-columns: 1fr; }
+      .mobile-only-cta { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-icon">轻</span>
+        <span>轻效工具箱</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download">免费获取</a>
+        <a href="#tools">5 大模块</a>
+        <a href="#bilibili">B站视频教程</a>
+        <a href="#changelog">更新日志</a>
+        <a href="https://space.bilibili.com/357812388" target="_blank" rel="noopener" class="btn-nav">关注作者 B 站 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge">✓ 100% 永久免费</span>
+        <span class="badge blue">🔒 纯本地离线 · 不上传云端</span>
+        <span class="badge amber">⚡ Windows 单文件免安装 + 15 份手机即用模板</span>
+      </div>
+      <h1>把繁琐学习与办公，交给 <span>纯本地离线工具</span></h1>
+      <p>
+        独立开源出品：包含 3 款免安装 Windows 桌面效率工具（试卷擦手写、AI 公式转 Word、发票自动台账）
+        以及 15 份学习、办公与 2027 春招高颜值 Word 简历模板。零广告、零付费墙、持续免费更新。
+      </p>
+
+      <!-- Mobile priority CTA -->
+      <div class="mobile-only-cta">
+        <a href="https://pan.quark.cn/s/e5e5b96fdfb4" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;font-size:16px;padding:15px;">
+          ⚡ 手机一键转存全套合集（永久免密）
+        </a>
+      </div>
+
+      <!-- Smart Download Hub: Converts PC visitors into high-value mobile saves -->
+      <div id="download" class="hub-card">
+        <div class="qr-panel">
+          <img src="assets/mobile_qr.png" alt="手机扫码极速转存全套免费合集" />
+          <div class="qr-caption">手机扫码先转存<br />免限速 · 手机立看模板</div>
+        </div>
+        <div>
+          <span class="hub-tag">📱 强烈推荐方式 · 手机端体验更快更全</span>
+          <div class="hub-title">全套 31 个文件一站打包（永久免密合集）</div>
+          <ul class="hub-steps">
+            <li><strong>第 1 步（推荐手机扫码）：</strong>用手机扫左侧二维码或复制下方口令先转存合集，可直接在手机上预览 <strong>15 份高清学习与 2027 春招简历模板</strong>，并享手机端优先免限速通道。</li>
+            <li><strong>第 2 步（电脑同步免装）：</strong>电脑端登录同一账号即可高速下载 <strong>3 款 Windows 单文件 .exe</strong>，双击即用、无需安装配置。</li>
+          </ul>
+          <div class="hub-actions">
+            <button type="button" class="btn btn-primary" id="copyCmdBtn">📋 复制手机直达口令</button>
+            <a href="https://pan.quark.cn/s/e5e5b96fdfb4" target="_blank" rel="noopener" class="btn btn-subtle">电脑网页直接打开 ↗</a>
+            <span id="copyToast" class="copy-toast">已复制口令，打开手机网盘 App 自动识别！</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head">
+        <div>
+          <h2>合集 5 大核心模块（持续免费增量更新）</h2>
+          <p>一次保存整个合集目录，后续每次上新软件或新模板均自动同步</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Tool 1 -->
+        <article class="card">
+          <img class="card-thumb" src="assets/card_exampdf.jpg" alt="卷小助 ExamPDF 界面预览" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip">Windows 免安装 .exe</span>
+              <span class="chip green">6 合 1 离线引擎</span>
+            </div>
+            <h3>01 · 卷小助 ExamPDF</h3>
+            <p>期末/考研二刷与家长打卷救星，3 秒擦除红蓝手写还原空白打印稿。</p>
+            <ul class="feat-list">
+              <li>一键去红蓝笔迹 + 鼠标框选局部涂白 + 去灰底保留红章</li>
+              <li>A3 双栏试卷矢量中线切 A4、二合一/四合一缩印省纸</li>
+              <li>按 ≤5/10/20MB 目标体积精准压缩、加水印页码与解锁打印</li>
+            </ul>
+            <div class="card-foot">
+              <a href="#download" class="link-dl">获取免安装版 ↓</a>
+              <a href="https://github.com/zyhc-dev/exampdf-box" target="_blank" rel="noopener" class="link-src">MIT 源码 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tool 2 -->
+        <article class="card">
+          <img class="card-thumb" src="assets/card_ai2word.jpg" alt="AI2Word 排版助手界面预览" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip">Windows 免安装 .exe</span>
+              <span class="chip green">原生 OMML 公式</span>
+            </div>
+            <h3>02 · AI2Word 排版助手</h3>
+            <p>解决 DeepSeek / ChatGPT / Gemini 粘贴进 Word 公式变乱码的痛点。</p>
+            <ul class="feat-list">
+              <li>纯本地将 LaTeX 转为 Word 原生可编辑公式（非模糊图片）</li>
+              <li>内置高校学术三线表、机关标准公文、商务汇报 3 套模板</li>
+              <li>支持多文件批量拖拽转换，论文初稿 100% 不触网</li>
+            </ul>
+            <div class="card-foot">
+              <a href="#download" class="link-dl">获取免安装版 ↓</a>
+              <a href="https://github.com/zyhc-dev/ai2word-box" target="_blank" rel="noopener" class="link-src">MIT 源码 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tool 3 -->
+        <article class="card">
+          <img class="card-thumb" src="assets/card_invoice.jpg" alt="票小助 InvoiceBox 界面预览" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip">Windows 免安装 .exe</span>
+              <span class="chip green">支持 OFD / 全电票</span>
+            </div>
+            <h3>03 · 票小助 InvoiceBox</h3>
+            <p>打工人月底与年底报销神器，拖拽整个发票文件夹自动核对建账。</p>
+            <ul class="feat-list">
+              <li>离线解析 OFD / PDF / 20 位全电发票，免装数科直接预览</li>
+              <li>发票号 + SHA256 双层查重拦截，防止重复报销</li>
+              <li>导出动态 SUMIFS 财务 Excel 台账、智能重命名与 A4 拼版打印</li>
+            </ul>
+            <div class="card-foot">
+              <a href="#download" class="link-dl">获取免安装版 ↓</a>
+              <a href="https://github.com/zyhc-dev/invoice-box" target="_blank" rel="noopener" class="link-src">MIT 源码 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pack 4 -->
+        <article class="card">
+          <img class="card-thumb" src="assets/card_study.jpg" alt="学习与办公模板包预览" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip amber">手机即开即用</span>
+              <span class="chip green">8 份高清模板</span>
+            </div>
+            <h3>04 · 学习办公模板与提示词包</h3>
+            <p>无需解压，手机端转存后即可在线预览、打印或用 WPS / Office 编辑。</p>
+            <ul class="feat-list">
+              <li>高清 A4 打印 PDF：康奈尔错题本、21 天冲刺表、标准答题卡</li>
+              <li>Word 三线表/GB/T 9704 红头公文模板 + 6 页 AI 排版提示词手册</li>
+              <li>自动公式 Excel：差旅报销汇总单 + 个人月度收支记账看板</li>
+            </ul>
+            <div class="card-foot">
+              <a href="#download" class="link-dl">手机扫码直取 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pack 5 -->
+        <article class="card">
+          <img class="card-thumb" src="assets/card_resume.jpg" alt="2027春招高颜值Word简历大全预览" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip amber">2027 春招上新</span>
+              <span class="chip green">6 套 Word + 6 页指南</span>
+            </div>
+            <h3>05 · 春招实习高颜值简历大全</h3>
+            <p>分岗位精排单页 Word 模板，直接改字不跑版，附 AI 简历润色手册。</p>
+            <ul class="feat-list">
+              <li>6 套精排 .docx：通用商务蓝 / 互联网技术 / 在校实习 / 国企银行 / 暖橙双栏 / 英文 ATS</li>
+              <li>每套均内置 STAR 法则量化示范句，照着填空就能写出高含金量简历</li>
+              <li>配套 6 页手机可读版《AI 简历润色与 HR 避坑指南 PDF》含 6 大高阶 Prompt</li>
+            </ul>
+            <div class="card-foot">
+              <a href="#download" class="link-dl">手机扫码直取 ↓</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bilibili">
+      <div class="split-2">
+        <div class="panel">
+          <h2>📺 B 站实操演示与教程合集</h2>
+          <p style="color:var(--muted);font-size:14px;margin-top:4px;">30 秒看懂每款工具怎么用，关注作者第一时间获取新工具与免费模板上新通知。</p>
+          <div class="bili-list">
+            <a class="bili-item" href="https://www.bilibili.com/video/BV1GW2wztESt/" target="_blank" rel="noopener">
+              <span>写满红蓝字的卷子 3 秒变空白！自写免费离线工具（口播升级版）</span>
+              <span class="bili-tag">最新主推 ↗</span>
+            </a>
+            <a class="bili-item" href="https://www.bilibili.com/video/BV1QgSxzNEDK/" target="_blank" rel="noopener">
+              <span>DeepSeek / AI 数学公式一键转 Word 原生可编辑（AI2Word 演示）</span>
+              <span class="bili-tag">公式排版 ↗</span>
+            </a>
+            <a class="bili-item" href="https://www.bilibili.com/video/BV1T6SszdEVf/" target="_blank" rel="noopener">
+              <span>年底报销几十张 OFD/PDF 发票，一键查重汇总 Excel（票小助演示）</span>
+              <span class="bili-tag">发票报销 ↗</span>
+            </a>
+          </div>
+          <a href="https://space.bilibili.com/357812388" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">
+            前往 B 站关注 @祁画xq 查收全部教程与后续更新 ↗
+          </a>
+        </div>
+
+        <div id="changelog" class="panel">
+          <h2>🚀 持续更新日志</h2>
+          <ul class="timeline">
+            <li>
+              <span class="date">2026-12-29</span>
+              新增 <strong>05_2027春招与实习高颜值 Word 简历模板大全</strong>（6 套分岗位模板 + 6 页 AI 润色手册）；上线轻效工具箱官网；3 款软件升级内置一键检查更新入口。
+            </li>
+            <li>
+              <span class="date">2026-12-26</span>
+              新增 <strong>04_手机即用学习与办公模板包</strong>（8 份高清可打 PDF/Word/Excel 模板，手机转存即可预览）。
+            </li>
+            <li>
+              <span class="date">2026-12-24</span>
+              发布 <strong>卷小助 ExamPDF v1.0</strong>、<strong>AI2Word v1.0</strong> 与 <strong>票小助 InvoiceBox v1.0</strong> 全部免安装单文件版与 MIT 开源代码。
+            </li>
+          </ul>
+          <p style="margin-top:16px;font-size:12.5px;color:var(--muted);">
+            安全提示：所有工具 100% 本地离线运行，首次运行如遇 Windows Defender 未知发布者拦截提示，点击「更多信息」→「仍要运行」即可安全启动。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>轻效工具箱 · 独立开发开源效率合集（MIT License） · 100% 永久免费 · 纯本地离线不上传用户文件</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("copyCmdBtn");
+      const toast = document.getElementById("copyToast");
+      const shareText = "我用网盘分享了「轻效工具箱-离线效率神器合集（含3款免安装软件+15份学习与春招简历模板）」，复制整段口令打开手机网盘App免密转存：/~6e7c3dDe9A~:/";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shareText);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3600);
+      });
+    })();
+  </script>
+</body>
+</html>

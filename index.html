@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>轻效工具箱 · 100% 永久免费纯本地离线效率神器与模板合集</title>
   <meta name="description" content="轻效工具箱：卷小助 ExamPDF、AI2Word 公式排版助手、票小助发票报销助手、表小助 SheetBox、名小助 RenameBox、音视小助 MediaBox、字小助 DocBox、证小助 CertBox、图小助 PicBox 等 9 款纯本地离线免安装神器，以及 15 份学习/办公/2027春招高颜值 Word 简历模板合集。100% 永久免费开源。" />
+  <!-- Microsoft Clarity Analytics (Click & Heatmap CTR Tracking) -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100lzji61ye");
+  </script>
   <style>
     :root {
       --bg: #F8FAFC;
@@ -643,11 +651,11 @@
           <h2>📺 B 站实操演示与教程合集</h2>
           <p style="color:var(--muted);font-size:14px;margin-top:4px;">30 秒看懂每款工具怎么用，关注作者第一时间获取新工具与免费模板上新通知。</p>
           <div class="bili-list">
-            <a class="bili-item" href="https://www.bilibili.com/video/BV1AD2KzxEGD/" target="_blank" rel="noopener">
+            <a class="bili-item" href="https://www.bilibili.com/video/BV1PU2KzoEMK/" target="_blank" rel="noopener">
               <span>PPT/Word 1 秒瘦身 88% + 批量替换与清批注隐私（字小助实操演示）</span>
               <span class="bili-tag">新 · 字小助 ↗</span>
             </a>
-            <a class="bili-item" href="https://www.bilibili.com/video/BV1PU2KzoEMK/" target="_blank" rel="noopener">
+            <a class="bili-item" href="https://www.bilibili.com/video/BV1AD2KzxEGD/" target="_blank" rel="noopener">
               <span>Excel 名单 1 秒批量套打 50 份 Word 证书合同（证小助实操演示）</span>
               <span class="bili-tag">新 · 证小助 ↗</span>
             </a>
@@ -725,22 +733,68 @@
 
   <script>
     (function () {
+      function trackEvent(name, tagKey, tagVal) {
+        try {
+          if (typeof window.clarity === "function") {
+            if (tagKey && tagVal) window.clarity("set", tagKey, String(tagVal));
+            window.clarity("event", name);
+          }
+        } catch (e) {}
+      }
+
       const btn = document.getElementById("copyCmdBtn");
       const toast = document.getElementById("copyToast");
-      const shareText = "我用网盘分享了「轻效工具箱-离线效率神器合集（含9款免安装软件+15份学习与春招简历模板）」，复制整段口令打开手机网盘App免密转存：/~6e7c3dDe9A~:/";
-      btn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(shareText);
-        } catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = shareText;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3600);
+      const shareText = "我用网盘分享了「轻效工具箱-离线效率神器合集（含9款免安装软件+40份学习/春招简历/跨年与职场模板）」，复制整段口令打开手机网盘App免密转存：/~6e7c3dDe9A~:/";
+      if (btn) {
+        btn.addEventListener("click", async () => {
+          trackEvent("click_copy_mobile_cmd", "cta_type", "copy_cmd");
+          try {
+            await navigator.clipboard.writeText(shareText);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = shareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 3600);
+        });
+      }
+
+      // 移动端顶部一键转存按钮
+      document.querySelectorAll(".mobile-only-cta a").forEach((el) => {
+        el.addEventListener("click", () => trackEvent("click_mobile_hero_cta", "cta_type", "mobile_hero"));
+      });
+
+      // PC 网页直接打开按钮
+      document.querySelectorAll(".hub-actions a.btn-subtle").forEach((el) => {
+        el.addEventListener("click", () => trackEvent("click_pc_direct_link", "cta_type", "pc_direct"));
+      });
+
+      // 16 大模块卡片内的「获取免安装版 / 手机扫码直取」
+      document.querySelectorAll(".card .link-dl").forEach((el) => {
+        el.addEventListener("click", () => {
+          const title = el.closest(".card")?.querySelector("h3")?.innerText?.trim() || "unknown";
+          trackEvent("click_card_get_btn", "module_name", title);
+        });
+      });
+
+      // 开源源码链接
+      document.querySelectorAll(".card .link-src").forEach((el) => {
+        el.addEventListener("click", () => {
+          const title = el.closest(".card")?.querySelector("h3")?.innerText?.trim() || "unknown";
+          trackEvent("click_github_source", "module_name", title);
+        });
+      });
+
+      // B 站教程与作者主页链接
+      document.querySelectorAll(".bili-item, .btn-nav").forEach((el) => {
+        el.addEventListener("click", () => {
+          const label = el.innerText?.trim().slice(0, 40) || "bili";
+          trackEvent("click_bili_tutorial", "bili_target", label);
+        });
       });
     })();
   </script>
